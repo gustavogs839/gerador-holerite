@@ -1,0 +1,334 @@
+:root {
+  --bg: #f5f7fb;
+  --panel: #ffffff;
+  --line: #d9dfeb;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --primary: #b42318;
+  --primary-dark: #8f1d13;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 16px;
+  padding: 16px;
+}
+
+.panel {
+  background: var(--panel);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.form-panel {
+  padding: 18px;
+}
+
+.preview-panel {
+  padding: 12px;
+  overflow: auto;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+h2 {
+  margin: 18px 0 10px;
+  font-size: 1rem;
+}
+
+.subtitle,
+.print-tip {
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  gap: 10px;
+}
+
+.two-columns {
+  grid-template-columns: 1fr 1fr;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.92rem;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 0.95rem;
+  background: #fff;
+}
+
+.helper-text {
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.3;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 14px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+button.primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+button.primary:hover {
+  background: var(--primary-dark);
+}
+
+button:not(.primary) {
+  background: #e9eef8;
+}
+
+.sheet {
+  width: 190mm;
+  min-height: 277mm;
+  margin: 0 auto;
+  background: #fff;
+  padding: 3mm;
+}
+
+.holerite {
+  border: 1px solid #222;
+  padding: 6px;
+  min-height: 118mm;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+}
+
+.cut-line {
+  margin: 4mm 0 3mm;
+  border-top: 2px dashed #666;
+  text-align: center;
+}
+
+.cut-line span {
+  position: relative;
+  top: -9px;
+  background: #fff;
+  padding: 0 8px;
+  font-size: 0.72rem;
+  color: #555;
+}
+
+.holerite-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid #222;
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+}
+
+.company-block h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+
+.company-block p,
+.via-tag,
+.meta-grid div,
+.signature-row,
+.summary-box {
+  margin: 0;
+  font-size: 0.78rem;
+}
+
+.via-tag {
+  border: 1px solid #222;
+  padding: 6px 8px;
+  font-weight: 700;
+  align-self: start;
+}
+
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.meta-grid div {
+  border: 1px solid #999;
+  padding: 6px;
+}
+
+.holerite-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 8px;
+}
+
+.holerite-table th,
+.holerite-table td {
+  border: 1px solid #777;
+  padding: 5px 6px;
+  font-size: 0.76rem;
+}
+
+.holerite-table thead th {
+  background: #f3f4f6;
+}
+
+.right {
+  text-align: right;
+}
+
+.summary-box {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: auto;
+}
+
+.summary-box div {
+  border: 1px solid #222;
+  padding: 6px;
+  text-align: center;
+}
+
+.summary-box strong {
+  display: block;
+  font-size: 0.9rem;
+  margin-top: 3px;
+}
+
+.signature-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.signature-line {
+  border-top: 1px solid #222;
+  padding-top: 8px;
+  min-height: 26px;
+  text-align: center;
+}
+
+@media screen and (max-width: 1100px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .two-columns,
+  .meta-grid,
+  .summary-box,
+  .signature-row {
+    grid-template-columns: 1fr;
+  }
+
+  .sheet {
+    width: 100%;
+  }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 6mm;
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .form-panel,
+  .print-tip,
+  .actions {
+    display: none !important;
+  }
+
+  .app-shell {
+    display: block;
+    padding: 0;
+  }
+
+  .preview-panel,
+  .panel {
+    box-shadow: none;
+    border-radius: 0;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: auto;
+    background: #fff;
+  }
+
+  .sheet {
+    box-shadow: none;
+    border-radius: 0;
+    margin: 0 auto;
+    padding: 0;
+    width: 100%;
+    min-height: auto;
+  }
+
+  .two-columns {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  .meta-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+
+  .summary-box {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+
+  .signature-row {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  .holerite {
+    min-height: 118mm;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .cut-line {
+    margin: 4mm 0 3mm;
+  }
+}

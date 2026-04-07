@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerador de Holerite - Doce Mistura</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell no-print">
+    <aside class="panel form-panel">
+      <h1>Gerador de Holerite</h1>
+      <p class="subtitle">A4 com 2 vias na mesma página</p>
+
+      <section>
+        <h2>Empresa</h2>
+        <div class="grid two-columns">
+          <label>
+            Empresa
+            <input id="empresa" type="text" value="Doce mistura" />
+          </label>
+          <label>
+            Telefone
+            <input id="telefone" type="text" value="62 3573-2354" />
+          </label>
+          <label class="full-width">
+            Endereço
+            <input id="endereco" type="text" value="Avenida Berlim Qd 50 Lt 1 n34" />
+          </label>
+        </div>
+      </section>
+
+      <section>
+        <h2>Colaborador</h2>
+        <div class="grid two-columns">
+          <label class="full-width">
+            Colaboradores fixos
+            <select id="colaboradorPreset">
+              <option value="manual">Sem nome / preencher manualmente</option>
+              <option value="antonia">Antonia Gonçalves de Freitas</option>
+              <option value="eva">Eva cheilar Rodrigues da Fe</option>
+              <option value="luzeny">Luzeny coutrim Martins Silva</option>
+              <option value="michelleny">Michelleny Lucena Santos</option>
+              <option value="valdo">Valdo de Souza Ferreira</option>
+              <option value="leticia">Leticia leite da Silva</option>
+            </select>
+            <small class="helper-text">Ao selecionar um nome, cargo, salário e assiduidade são preenchidos automaticamente.</small>
+          </label>
+          <label>
+            Nome
+            <input id="nome" type="text" value="" placeholder="Digite o nome do colaborador" />
+          </label>
+          <label>
+            Matrícula
+            <input id="matricula" type="text" value="001" />
+          </label>
+          <label>
+            CPF
+            <input id="cpf" type="text" value="000.000.000-00" />
+          </label>
+          <label>
+            Cargo
+            <input id="cargo" type="text" value="" placeholder="Digite o cargo" />
+          </label>
+          <label>
+            Competência
+            <input id="competencia" type="month" value="2026-04" />
+          </label>
+          <label>
+            Admissão
+            <input id="admissao" type="date" value="2025-01-10" />
+          </label>
+        </div>
+      </section>
+
+      <section>
+        <h2>Valores</h2>
+        <div class="grid two-columns">
+          <label>
+            Salário base (R$)
+            <input id="salarioBase" type="number" step="0.01" value="0" />
+          </label>
+          <label>
+            Assiduidade (%)
+            <input id="assiduidadePercentual" type="number" step="0.01" value="0" />
+          </label>
+          <label>
+            Feriado (R$)
+            <input id="feriado" type="number" step="0.01" value="0" />
+          </label>
+          <label>
+            Outros proventos (R$)
+            <input id="outrosProventos" type="number" step="0.01" value="0" />
+          </label>
+          <label>
+            INSS (R$)
+            <input id="inss" type="number" step="0.01" value="0" />
+          </label>
+          <label>
+            Outros descontos (R$)
+            <input id="outrosDescontos" type="number" step="0.01" value="0" />
+          </label>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button id="atualizarBtn" type="button">Atualizar visualização</button>
+        <button id="pdfBtn" type="button" class="primary">Gerar PDF / Imprimir</button>
+      </div>
+    </aside>
+
+    <main class="panel preview-panel">
+      <div class="print-tip">
+        Escolha um colaborador fixo ou preencha manualmente e clique em <strong>Gerar PDF / Imprimir</strong>.
+      </div>
+      <div id="sheet" class="sheet a4"></div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
